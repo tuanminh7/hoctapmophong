@@ -13,7 +13,7 @@ export function Sidebar({ models, activeId, onSelect }: Props) {
       <div className="sidebar-section">
         <header className="sidebar-header">
           <span className="dot" />
-          细 胞 类 型
+          Loại Tế Bào & Cơ Quan
         </header>
         <ul className="cell-list">
           {models.map((m) => (
@@ -59,7 +59,7 @@ function CellItem({
       >
         <div className="cell-thumb">
           <img src={model.imageUrl} alt={model.name} loading="lazy" />
-          {active && <span className="badge">当前</span>}
+          {active && <span className="badge">Hiện tại</span>}
         </div>
         <div className="cell-meta">
           <div className="cell-name">{model.name}</div>
@@ -67,7 +67,7 @@ function CellItem({
           <div className="cell-status">
             {downloaded && (
               <span className="status-chip ok">
-                <Check /> 已就绪
+                <Check /> Đã sẵn sàng
               </span>
             )}
             {downloading && (
@@ -78,7 +78,7 @@ function CellItem({
                 {percent}%
               </span>
             )}
-            {queued && <span className="status-chip idle">排队中</span>}
+            {queued && <span className="status-chip idle">Đang xếp hàng</span>}
           </div>
         </div>
       </button>

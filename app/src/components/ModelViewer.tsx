@@ -88,7 +88,7 @@ export function ModelViewer({ model }: Props) {
 
       {/* 浮层提示（弱化为左下角的灰色细字） */}
       <p className="overlay-tip" aria-hidden="true">
-        拖拽旋转 · 滚轮缩放 · 右键平移
+        Kéo để xoay · Cuộn để phóng to · Chuột phải để di chuyển
       </p>
 
       {/* 浮层工具栏（底部居中） */}
@@ -99,11 +99,11 @@ export function ModelViewer({ model }: Props) {
           onClick={() => setAutoRotate((v) => !v)}
         >
           <RotateIcon />
-          {autoRotate ? '暂停旋转' : '自动旋转'}
+          {autoRotate ? 'Dừng xoay' : 'Tự động xoay'}
         </button>
         <button type="button" className="tool-btn" onClick={handleReset}>
           <ResetIcon />
-          复位视角
+          Đặt lại góc nhìn
         </button>
       </div>
 

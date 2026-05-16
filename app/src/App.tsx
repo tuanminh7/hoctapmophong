@@ -84,17 +84,17 @@ function App() {
             </svg>
           </div>
           <div>
-            <h1 className="brand-title">细胞结构工坊</h1>
+            <h1 className="brand-title">Xưởng Cấu Trúc Tế Bào</h1>
             <p className="brand-tagline">
-              <span className="brand-pen">在显微镜下探索生命之美</span>
+              <span className="brand-pen">Khám phá sự sống qua kính hiển vi</span>
               <span className="brand-sep">·</span>
               <span>Cell Architecture Studio</span>
             </p>
           </div>
         </div>
         <div className="topbar-meta">
-          <span className="meta-pill">教学版 v1.0</span>
-          <span className="meta-text">支持 3D 旋转 · 中文教学</span>
+          <span className="meta-pill">Phiên bản Giáo dục v1.0</span>
+          <span className="meta-text">Hỗ trợ 3D · Giảng dạy tiếng Việt</span>
         </div>
       </header>
 
@@ -112,7 +112,7 @@ function App() {
       </main>
 
       <footer className="footer">
-        <span>© {new Date().getFullYear()} 细胞结构工坊 · 用于课堂教学与科普展示</span>
+        <span>© {new Date().getFullYear()} Xưởng Cấu Trúc Tế Bào · Phục vụ giảng dạy và nghiên cứu khoa học</span>
       </footer>
     </div>
   );

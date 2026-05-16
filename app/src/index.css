@@ -30,10 +30,9 @@
   --radius-lg: 24px;
   --radius-xl: 32px;
 
-  --font-sans: 'Noto Sans SC', system-ui, 'Helvetica Neue', 'PingFang SC',
-    'Microsoft YaHei', sans-serif;
-  --font-serif: 'Noto Serif SC', 'STSong', 'Songti SC', Georgia, serif;
-  --font-hand: 'Caveat', 'Noto Serif SC', cursive;
+  --font-sans: 'Be Vietnam Pro', system-ui, 'Helvetica Neue', sans-serif;
+  --font-serif: 'Playfair Display', 'Be Vietnam Pro', Georgia, serif;
+  --font-hand: 'Caveat', 'Be Vietnam Pro', cursive;
 
   color-scheme: light;
   color: var(--ink-700);

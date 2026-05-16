@@ -1,29 +1,29 @@
-# 细胞结构工坊 · Cell Architecture Studio
+# Xưởng Cấu Trúc Tế Bào · Cell Architecture Studio
 
-一个面向中文课堂的交互式 3D 生物教学网页，支持对五个真实尺寸的细胞 / 分子模型进行旋转、缩放与观察。
+Một trang web giáo dục sinh học 3D tương tác dành cho lớp học, hỗ trợ xoay, phóng to và quan sát năm mô hình tế bào/phân tử với kích thước thực tế.
 
-> 🌱 _在显微镜下探索生命之美_
+> 🌱 _Khám phá vẻ đẹp sự sống dưới kính hiển vi_
 
-## 模型清单
+## Danh sách mô hình
 
-| 概念 | 模型文件 | 简介 |
+| Khái niệm | Tệp mô hình | Giới thiệu |
 | --- | --- | --- |
-| 植物细胞 | `app/public/models/plant-cell.glb` | 含细胞壁、叶绿体、大液泡等结构 |
-| 动物细胞 | `app/public/models/animal-cell.glb` | 含细胞膜、内质网、高尔基体等 |
-| 白细胞 | `app/public/models/white-blood-cell.glb` | 免疫系统的卫士 |
-| 神经元 | `app/public/models/neuron.glb` | 树突、轴突与突触结构 |
-| DNA 双螺旋 | `app/public/models/dna.glb` | 双螺旋骨架与碱基对 |
+| Tế bào thực vật | `app/public/models/plant-cell.glb` | Bao gồm thành tế bào, lục lạp, không bào lớn, v.v. |
+| Tế bào động vật | `app/public/models/animal-cell.glb` | Bao gồm màng tế bào, lưới nội chất, bộ máy Golgi, v.v. |
+| Bạch cầu | `app/public/models/white-blood-cell.glb` | Vệ sĩ của hệ thống miễn dịch |
+| Nơ-ron | `app/public/models/neuron.glb` | Cấu trúc sợi nhánh, sợi trục và khớp thần kinh |
+| DNA xoắn kép | `app/public/models/dna.glb` | Khung xương xoắn kép và các cặp bazơ |
 
-模型已使用 [Draco](https://google.github.io/draco/) 压缩，每个文件约 6 ~ 11 MB。
+Các mô hình đã được nén bằng [Draco](https://google.github.io/draco/), mỗi tệp có kích thước khoảng 6 ~ 11 MB.
 
-## 技术栈
+## Công nghệ sử dụng
 
-- ⚡️ **Vite + React 19 + TypeScript** — 现代化前端工程
-- 🎨 **three.js / @react-three/fiber / @react-three/drei** — WebGL 3D 渲染
-- 🗜 **DRACOLoader（自带本地 wasm 解码器）** — 离线可用，无需访问 gstatic
-- 🎯 **自定义流式加载器** — 用 `fetch + ReadableStream` 真实统计下载进度
+- ⚡️ **Vite + React 19 + TypeScript** — Công nghệ phát triển giao diện hiện đại
+- 🎨 **three.js / @react-three/fiber / @react-three/drei** — Kết xuất đồ họa 3D WebGL
+- 🗜 **DRACOLoader (bao gồm bộ giải mã wasm cục bộ)** — Có sẵn ngoại tuyến, không cần truy cập gstatic
+- 🎯 **Trình tải luồng tùy chỉnh** — Sử dụng `fetch + ReadableStream` để thống kê tiến độ tải thực tế
 
-## 本地开发
+## Phát triển cục bộ
 
 ```bash
 cd app
@@ -31,55 +31,55 @@ npm install
 npm run dev
 ```
 
-构建：
+Đóng gói:
 
 ```bash
 cd app
 npm run build
-npm run preview   # 本地预览构建产物
+npm run preview   # Xem trước sản phẩm sau khi đóng gói
 ```
 
-## 部署到 GitHub Pages
+## Triển khai lên GitHub Pages
 
-仓库内已经提供 `.github/workflows/deploy.yml`，把仓库推到 GitHub 后：
+Kho lưu trữ đã cung cấp sẵn `.github/workflows/deploy.yml`. Sau khi đẩy kho lưu trữ lên GitHub:
 
-1. 进入 **Settings → Pages**
-2. **Source** 选择 **GitHub Actions**
-3. 推送到 `main` 分支即可自动构建并发布
+1. Vào **Settings → Pages**
+2. **Source** chọn **GitHub Actions**
+3. Đẩy mã nguồn lên nhánh `main` để tự động xây dựng và xuất bản.
 
-工作流默认按 `/<仓库名>/` 作为站点根（兼容 `https://<user>.github.io/<repo>/`）。如果你要部署到根域名（自定义域名或用户主页 `user.github.io`），把 workflow 里的 `VITE_BASE` 改成 `"/"` 即可。
+Quy trình làm việc mặc định sử dụng `/<tên-kho-lưu-trữ>/` làm gốc trang web (tương thích với `https://<user>.github.io/<repo>/`). Nếu bạn muốn triển khai cho tên miền gốc (tên miền tùy chỉnh hoặc trang chủ người dùng `user.github.io`), hãy thay đổi `VITE_BASE` trong workflow thành `"/"`.
 
-## 加载策略
+## Chiến lược tải
 
-- **优先加载**：用户进入页面后，会立即下载当前展示的模型（默认是体积最小、加载最快的 _植物细胞_，约 6 MB）。下载过程显示真实进度条与百分比。
-- **后台静默**：默认模型解析完成后（或者 5 秒超时兜底），其它 4 个模型会按顺序串行下载，避免与首个模型抢占带宽。
-- **缓存命中**：浏览器对 `.glb` 启用 `force-cache`，再次访问几乎无需等待。
-- **手动覆盖**：当用户点击侧边栏中尚未加载完成的模型时，该模型的下载会立刻提升到前台，并显示进度。
+- **Ưu tiên tải**: Khi người dùng vào trang, mô hình hiện tại sẽ được tải ngay lập tức (mặc định là _Tế bào thực vật_ có kích thước nhỏ nhất và tải nhanh nhất, khoảng 6 MB). Quá trình tải hiển thị thanh tiến trình và phần trăm thực tế.
+- **Tải trước trong nền**: Sau khi mô hình mặc định được xử lý xong (hoặc sau khi chờ 5 giây), 4 mô hình còn lại sẽ được tải tuần tự để tránh tranh chấp băng thông với mô hình đầu tiên.
+- **Sử dụng bộ nhớ đệm**: Trình duyệt kích hoạt `force-cache` cho các tệp `.glb`, lần truy cập sau gần như không cần chờ đợi.
+- **Ghi đè thủ công**: Khi người dùng nhấp vào một mô hình chưa được tải xong trong thanh bên, việc tải mô hình đó sẽ ngay lập tức được ưu tiên lên hàng đầu và hiển thị tiến độ.
 
-## 目录结构
+## Cấu trúc thư mục
 
 ```
 .
-├── .github/workflows/deploy.yml   # GitHub Pages 自动部署
+├── .github/workflows/deploy.yml   # Tự động triển khai lên GitHub Pages
 ├── README.md
-├── app/                           # Vite 前端工程
+├── app/                           # Dự án Vite
 │   ├── public/
-│   │   ├── draco/                 # 自带的 Draco 解码器
-│   │   ├── images/                # 细胞缩略图（已压缩）
-│   │   └── models/                # 5 个 .glb 模型
+│   │   ├── draco/                 # Bộ giải mã Draco tích hợp
+│   │   ├── images/                # Ảnh thu nhỏ tế bào (đã nén)
+│   │   └── models/                # 5 mô hình .glb
 │   ├── src/
-│   │   ├── components/            # UI 组件（侧栏、3D 查看器、信息面板等）
-│   │   ├── data/models.ts         # 5 个生物概念的数据
-│   │   ├── hooks/useModel.ts      # 加载状态订阅 hook
-│   │   ├── lib/modelLoader.ts     # 流式下载 + Draco 解析 + 缓存
+│   │   ├── components/            # Thành phần UI (thanh bên, trình xem 3D, bảng thông tin, v.v.)
+│   │   ├── data/models.ts         # Dữ liệu của 5 khái niệm sinh học
+│   │   ├── hooks/useModel.ts      # Hook đăng ký trạng thái tải
+│   │   ├── lib/modelLoader.ts     # Tải luồng + Giải mã Draco + Bộ nhớ đệm
 │   │   ├── App.tsx
 │   │   └── ...
 │   └── package.json
-└── （根目录其它是源文件备份，例如未压缩的 PNG 与 .draco.glb 原始资源）
+└── (Các tệp khác trong thư mục gốc là bản sao lưu, ví dụ: PNG chưa nén và tài nguyên gốc .draco.glb)
 ```
 
-## 许可与说明
+## Giấy phép và Ghi chú
 
-本仓库的模型与图片源文件来自仓库作者本人提供的教学素材，仅用于课堂教学与科普展示。
+Các tệp mô hình và hình ảnh gốc trong kho lưu trữ này đến từ tài liệu giảng dạy của chính tác giả, chỉ dành cho mục đích giảng dạy và trình chiếu khoa học.
 
 Made with 🌱 for biology classrooms.
